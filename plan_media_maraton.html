@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Plan Maratón">
+<title>Media Maratón Sevilla 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Inter',sans-serif;background:#fff;color:#000;padding-bottom:80px}
+.hdr{background:#000;padding:28px 18px 20px;position:sticky;top:0;z-index:100}
+.hdr-lbl{font-family:'Bodoni Moda',Georgia,serif;color:#fff;font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.5;margin-bottom:4px}
+.hdr-ttl{font-family:'Bodoni Moda',Georgia,serif;color:#fff;font-size:22px;font-weight:700;line-height:1.2}
+.hdr-sub{color:#C5DAF1;font-size:11px;margin-top:4px}
+.tabs{display:flex;border-bottom:2px solid #F7F7F7;background:#fff;position:sticky;top:86px;z-index:99}
+.tab{flex:1;padding:12px 8px;border:none;background:transparent;font-size:13px;font-family:'Inter',sans-serif;font-weight:400;color:#555;border-bottom:2px solid transparent;cursor:pointer;margin-bottom:-2px}
+.tab.on{font-weight:600;color:#000;border-bottom-color:#000}
+.view{display:none}.view.on{display:block}
+.gbanner{margin:12px 16px 0;padding:10px 14px;background:#f0faf0;border-radius:8px;border-left:3px solid #22c55e;font-size:12px;color:#555}
+.fw{padding:12px 16px 8px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.fi{display:flex;gap:8px;width:max-content}
+.fb{padding:6px 14px;border-radius:20px;font-size:12px;font-family:'Inter',sans-serif;cursor:pointer;white-space:nowrap;border:1.5px solid #000;background:transparent;color:#000}
+.fb.al{background:#000;color:#fff}
+.pi{margin:0 16px 12px;padding:14px;border-radius:10px;display:none}
+.pi.on{display:block}
+.pi-t{font-weight:700;font-size:13px;margin-bottom:4px}
+.pi-g{font-size:12px;color:#555;margin-bottom:6px}
+.pi-l{font-size:11px;color:#555;font-style:italic}
+.wc{padding:0 16px}
+.wk{margin-bottom:10px;border-radius:12px;border:1.5px solid #F7F7F7;overflow:hidden;background:#fff}
+.wk.race{border-color:#000;background:#0a0a0a}
+.wh{width:100%;display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border:none;background:transparent;cursor:pointer;text-align:left}
+.wb{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:2px 8px;border-radius:10px;display:inline-block;margin-bottom:4px;color:#000}
+.wd{font-family:'Bodoni Moda',Georgia,serif;font-size:14px;font-weight:700;color:#000}
+.wk.race .wd{color:#fff}
+.wv{font-size:11px;color:#555;margin-top:1px}
+.wk.race .wv{color:#C5DAF1}
+.wa{font-size:16px;color:#000;transition:transform .2s;flex-shrink:0}
+.wk.race .wa{color:#fff}
+.wa.op{transform:rotate(180deg)}
+.ss{border-top:1px solid #F7F7F7;display:none}
+.wk.race .ss{border-top-color:#333}
+.ss.op{display:block}
+.se{display:flex;align-items:flex-start;gap:10px;padding:9px 16px;border-bottom:1px solid #F7F7F7}
+.wk.race .se{border-bottom-color:#222}
+.se:last-child{border-bottom:none}
+.sd{min-width:36px;font-weight:700;font-size:10px;color:#555;padding-top:3px;flex-shrink:0}
+.wk.race .sd{color:#C5DAF1}
+.sb{flex:1;min-width:0}
+.sr{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-bottom:2px}
+.st{font-size:11px;font-weight:600;padding:2px 8px;border-radius:8px;color:#000}
+.sdist{font-size:12px;font-weight:700;color:#000}
+.wk.race .sdist{color:#fff}
+.sp{font-size:11px;color:#555;margin-top:1px}
+.wk.race .sp{color:#aaa}
+.sn{font-size:11px;color:#555;font-style:italic;margin-top:1px}
+.wk.race .sn{color:#888}
+.wkey{padding:11px 16px;background:#F7F7F7;border-top:1px solid #ebebeb;font-size:11px;color:#555;font-style:italic;line-height:1.5;display:none}
+.wk.race .wkey{background:#111;border-top-color:#333;color:#ccc}
+.ip{padding:16px}
+.ih{background:#000;border-radius:12px;padding:20px;margin-bottom:16px}
+.ih-t{font-family:'Bodoni Moda',Georgia,serif;color:#fff;font-size:18px;font-weight:700;margin-bottom:10px}
+.ibg{display:inline-block;background:#22c55e;color:#fff;padding:4px 14px;border-radius:20px;font-size:13px;font-weight:700;margin-bottom:12px}
+.ih-b{color:#ccc;font-size:13px;line-height:1.6}
+.ih-b strong{color:#fff}
+.ii{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #F7F7F7}
+.ii:last-of-type{border-bottom:none}
+.ic{font-size:22px;min-width:30px;flex-shrink:0}
+.it{font-weight:600;font-size:13px;margin-bottom:3px}
+.ib{font-size:12px;color:#555;line-height:1.5}
+.sb2{background:#FDF0F5;border-radius:12px;padding:16px;margin-top:16px}
+.sb2-t{font-family:'Bodoni Moda',Georgia,serif;font-size:15px;font-weight:700;margin-bottom:8px}
+.sb2-b{font-size:13px;color:#555;line-height:1.8}
+.sb2-b strong{color:#000}
+.pp{padding:16px}
+.pt{font-family:'Bodoni Moda',Georgia,serif;font-size:18px;font-weight:700;margin-bottom:6px}
+.ps{font-size:12px;color:#555;margin-bottom:20px;line-height:1.5}
+.tl{position:relative;padding-left:24px}
+.tl::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:#F7F7F7}
+.ht{position:relative;margin-bottom:20px}
+.hdot{position:absolute;left:-20px;top:4px;width:14px;height:14px;border-radius:50%;background:#C5DAF1;border:2px solid #fff}
+.hdot.r{background:#000}
+.hw{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#555;margin-bottom:2px}
+.htx{font-size:13px;color:#000;line-height:1.4}
+.htx.r{font-weight:700}
+.leg{margin-top:24px;background:#F7F7F7;border-radius:10px;padding:14px}
+.leg-t{font-size:12px;font-weight:700;margin-bottom:10px}
+.li{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.li:last-child{margin-bottom:0}
+.ld{min-width:16px;height:16px;border-radius:4px;border:1px solid #ddd;flex-shrink:0}
+.cred{margin-top:20px;text-align:center;padding:16px 0}
+.cred p{font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-size:12px;color:#555;margin-bottom:4px}
+.cred h3{font-family:'Bodoni Moda',Georgia,serif;font-size:16px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="hdr-lbl">Plan de Entrenamiento</div>
+  <div class="hdr-ttl">Media Maratón Sevilla</div>
+  <div class="hdr-sub">Objetivo: sub-2h (1h58'–2h02') · 5:35–5:45 /km · 27 semanas · Desde 26 mayo</div>
+</div>
+<div class="tabs">
+  <button class="tab on" onclick="switchTab('plan',this)">Plan</button>
+  <button class="tab" onclick="switchTab('info',this)">Evaluación</button>
+  <button class="tab" onclick="switchTab('progress',this)">Hitos</button>
+</div>
+<div class="view on" id="view-plan">
+  <div class="gbanner">💪 Gym 3–4×/semana. Sem. descarga (8, 11) y tapering (sem. 19–27): reduce también el gym. ☀️ Julio–agosto: corre antes de las 9h o después de las 20h.</div>
+  <div class="fw"><div class="fi">
+    <button class="fb al" onclick="fp(0,this)">Todas</button>
+    <button class="fb" onclick="fp(1,this)" style="border-color:#C5DAF1">Fase 1</button>
+    <button class="fb" onclick="fp(2,this)" style="border-color:#F5D6E3">Fase 2</button>
+    <button class="fb" onclick="fp(3,this)" style="border-color:#C5DAF1">Fase 3</button>
+    <button class="fb" onclick="fp(4,this)" style="border-color:#F5D6E3">Fase 4</button>
+  </div></div>
+  <div class="pi" id="pi1" style="background:#EAF2FB;border-left:3px solid #C5DAF1"><div class="pi-t">Fase 1 — Base de Resistencia · Sem. 1–4</div><div class="pi-g">🎯 Consolidar el hábito. Confirmar que la rodilla está bien.</div><div class="pi-l">Rodajes suaves a 6:30–6:45 /km. La tirada larga progresa de 6:05 hacia 5:55 /km. Si fallas un finde, repite esa distancia y salta el escalón.</div></div>
+  <div class="pi" id="pi2" style="background:#FDF0F5;border-left:3px solid #F5D6E3"><div class="pi-t">Fase 2 — Construcción de Volumen · Sem. 5–10</div><div class="pi-g">🎯 12 km en la tirada larga. Ritmo bajando hacia 5:50 /km con tramos a 5:40.</div><div class="pi-l">⚠️ Calor: julio y agosto, sal antes de las 9h o después de las 20h obligatoriamente. El calor baja el ritmo 15–20 seg/km — es fisiológico, no retroceso.</div></div>
+  <div class="pi" id="pi3" style="background:#EAF2FB;border-left:3px solid #C5DAF1"><div class="pi-t">Fase 3 — Desarrollo de Fondo · Sem. 11–15</div><div class="pi-g">🎯 18 km en la tirada larga con los últimos kms a 5:35 /km.</div><div class="pi-l">La tirada larga incorpora los últimos kms a ritmo de carrera. El lunes post-tirada es descanso de carrera obligatorio. Agosto: sal antes de las 8h.</div></div>
+  <div class="pi" id="pi4" style="background:#FDF0F5;border-left:3px solid #F5D6E3"><div class="pi-t">Fase 4 — Pico, Mantenimiento y Tapering · Sem. 16–27</div><div class="pi-g">🎯 Máximo 19 km. Tapering progresivo. Objetivo: sub-2h (5:35–5:45 /km).</div><div class="pi-l">Reduce el gym en tapering (sem. 19–27). Las tiradas mantienen tramos a ritmo objetivo para que ese paso sea familiar el día de la carrera.</div></div>
+  <div class="wc" id="wcon"></div>
+</div>
+<div class="view" id="view-info">
+  <div class="ip">
+    <div class="ih"><div class="ih-t">Objetivo: sub-2h</div><div class="ibg">1h58' – 2h02'</div><div class="ih-b">Ritmo de carrera <strong>5:35–5:45 /km</strong>. Respaldado por tus datos previos: 5,11 km a 6:18 /km sin pausas en la primera semana de entrenamiento.</div></div>
+    <div class="ii"><div class="ic">🦵</div><div><div class="it">Rodilla — semana 1</div><div class="ib">El martes 26 es solo una prueba de 2–3 km muy suave. Si la rodilla responde bien, el miércoles arranca el plan real. Si hay molestia, para y espera un día más.</div></div></div>
+    <div class="ii"><div class="ic">☀️</div><div><div class="it">Calor sevillano</div><div class="ib">Julio y agosto: obligatoriamente antes de las 9h o después de las 20h. El calor baja el ritmo 15–20 seg/km — es fisiológico, no retroceso. No te fuerces.</div></div></div>
+    <div class="ii"><div class="ic">🐢</div><div><div class="it">Rodajes suaves (lun/mié) a 6:30–6:45</div><div class="ib">Aunque puedas ir más rápido, no debes. Lento entre semana = rápido el finde y en la carrera.</div></div></div>
+    <div class="ii"><div class="ic">🔥</div><div><div class="it">Tiradas largas ambiciosas</div><div class="ib">Progresan de 6:05 a 5:45 /km. Los últimos kms de cada tirada son a 5:35–5:40 — ritmo objetivo. Aquí es donde se gana la media maratón.</div></div></div>
+    <div class="ii"><div class="ic">🗓</div><div><div class="it">Si fallas un fin de semana</div><div class="ib">Repite esa misma distancia la semana siguiente y salta el escalón. Ej: fallas 12 km → haces 12 → luego 14, saltándote 13.</div></div></div>
+    <div class="ii"><div class="ic">📈</div><div><div class="it">Actualizaciones</div><div class="ib">Si los hitos se sienten cómodos, comparte tus marcas de Strava y ajusto el objetivo al alza.</div></div></div>
+    <div class="sb2"><div class="sb2-t">Estrategia de carrera el 29 de noviembre</div><div class="sb2-b"><strong>Km 0–5:</strong> 5:50 /km — conservadora, aguanta las ganas.<br><strong>Km 5–15:</strong> 5:40 /km — ritmo crucero, cómoda y controlada.<br><strong>Km 15–21:</strong> todo lo que tengas.<br><br>Objetivo: <strong>sub-2h (1h58'–2h02')</strong></div></div>
+  </div>
+</div>
+<div class="view" id="view-progress">
+  <div class="pp">
+    <div class="pt">Hitos de progreso</div>
+    <div class="ps">Si no alcanzas el hito en la semana indicada, repite esa semana. No es fallo; es parte del proceso.</div>
+    <div class="tl">
+      <div class="ht"><div class="hdot"></div><div class="hw">Sem. 1</div><div class="htx">Rodilla OK: primera sesion sin molestias — plan en marcha</div></div>
+      <div class="ht"><div class="hdot"></div><div class="hw">Sem. 2</div><div class="htx">7 km con último km a 5:50 — primer contacto con ritmo objetivo</div></div>
+      <div class="ht"><div class="hdot"></div><div class="hw">Sem. 4</div><div class="htx">9 km con últimos 2 km a 5:40 — sub-2h confirmado como objetivo realista</div></div>
+      <div class="ht"><div class="hdot"></div><div class="hw">Sem. 5</div><div class="htx">10 km a 5:55–6:00 de media — mitad de la media maratón</div></div>
+      <div class="ht"><div class="hdot"></div><div class="hw">Sem. 9</div><div class="htx">14 km con últimos 4 km a 5:40 /km</div></div>
+      <div class="ht"><div class="hdot"></div><div class="hw">Sem. 10</div><div class="htx">15 km con últimos 3 km a 5:35 — sub-2h al alcance</div></div>
+      <div class="ht"><div class="hdot"></div><div class="hw">Sem. 13</div><div class="htx">18 km con últimos 5 km a 5:35 — sub-2h confirmado</div></div>
+      <div class="ht"><div class="hdot"></div><div class="hw">Sem. 15</div><div class="htx">19 km: la media maratón es la siguiente carrera larga</div></div>
+      <div class="ht"><div class="hdot"></div><div class="hw">Sem. 23</div><div class="htx">Tapering final — el trabajo está hecho</div></div>
+      <div class="ht"><div class="hdot r"></div><div class="hw">29 nov</div><div class="htx r">MEDIA MARATÓN DE SEVILLA — Objetivo: sub-2h (1h58'–2h02')</div></div>
+    </div>
+    <div class="leg"><div class="leg-t">Leyenda</div>
+      <div class="li"><div class="ld" style="background:#C5DAF1"></div><div><span style="font-weight:600;font-size:12px">Rodaje suave / continuo: </span><span style="font-size:11px;color:#555">6:30–6:45 /km. Lunes y miércoles.</span></div></div>
+      <div class="li"><div class="ld" style="background:#F5D6E3"></div><div><span style="font-weight:600;font-size:12px">Tirada larga: </span><span style="font-size:11px;color:#555">El eje del plan. Progresa de 6:05 a 5:45 con tramos a 5:35.</span></div></div>
+      <div class="li"><div class="ld" style="background:#F9E2B3"></div><div><span style="font-weight:600;font-size:12px">Intervalos / tempo / fartlek: </span><span style="font-size:11px;color:#555">Calidad exigente el miércoles.</span></div></div>
+      <div class="li"><div class="ld" style="background:#D4E8C2"></div><div><span style="font-weight:600;font-size:12px">Gym: </span><span style="font-size:11px;color:#555">Complemento activo. Reduce en descarga y tapering.</span></div></div>
+      <div class="li"><div class="ld" style="background:#FFE0B2"></div><div><span style="font-weight:600;font-size:12px">Prueba rodilla: </span><span style="font-size:11px;color:#555">Sesión de prueba. Para si hay molestia.</span></div></div>
+      <div class="li"><div class="ld" style="background:#E5E5E5"></div><div><span style="font-weight:600;font-size:12px">Descanso: </span><span style="font-size:11px;color:#555">Tan importante como correr.</span></div></div>
+    </div>
+    <div class="cred"><p>Plan preparado para</p><h3>María González · Sevilla 2026</h3></div>
+  </div>
+</div>
+<script>
+const TB={"Continuo suave":"#C5DAF1","Continuo":"#C5DAF1","Rodaje suave":"#C5DAF1","Rodaje muy suave":"#C5DAF1","Strides":"#C5DAF1","Ritmo de carrera":"#F5D6E3","Tirada larga":"#F5D6E3","Tirada reducida":"#F5D6E3","Fartlek":"#F9E2B3","Fartlek suave":"#F9E2B3","Fartlek corto":"#F9E2B3","Intervalos":"#F9E2B3","Intervalos cortos":"#F9E2B3","Tempo":"#F9E2B3","Tempo corto":"#F9E2B3","Gym":"#D4E8C2","Gym suave":"#D4E8C2","Gym moderado":"#D4E8C2","Gym ligero":"#D4E8C2","Gym muy ligero":"#D4E8C2","Gym o descanso":"#D4E8C2","Descanso":"#E5E5E5","Descanso absoluto":"#E5E5E5","Prueba rodilla":"#FFE0B2"};
+const PC=["","#C5DAF1","#F5D6E3","#C5DAF1","#F5D6E3"];
+const W=[
+{p:1,w:1,d:"26 mayo–1 junio",t:"~14 km",k:"Semana de reincorporación tras la rodilla. El mar 26 es solo una prueba de 2–3 km muy suave. Si responde bien, el mié 27 arranca el plan real. Si hay molestia, para y espera un día más.",s:[["Mar 26","Prueba rodilla","2–3 km","7:00 /km","Trote muy suave. Si la rodilla protesta, para. Es solo una prueba."],["Mié 27","Continuo suave","4 km","6:30–6:45 /km","Primera sesión real. Muy atenta a la rodilla."],["Jue 28","Gym","","",""],["Vie 29","Gym","","",""],["Sáb 30","Descanso","","","O tirada larga si no puedes el domingo."],["Dom 31","Tirada larga","6 km","6:05–6:20 /km","Sin pausas. Acaba con energía."]]},
+{p:1,w:2,d:"1–7 junio",t:"~16 km",k:"Hito: 7 km a 6:00–6:15 de media con el último km a 5:50. Si lo consigues sin agotamiento, el sub-2h está bien encaminado.",s:[["Lun 1","Gym","","",""],["Mar 2","Gym","","",""],["Mié 3","Fartlek suave","5 km","Base: 6:20 · Cambios: 5:20","4× [2 min rápido · 2 min suave]."],["Jue 4","Gym","","",""],["Vie 5","Gym o descanso","","",""],["Sáb 6","Descanso","","","O tirada larga si no puedes el domingo."],["Dom 7","Tirada larga","7 km","6:00–6:15 /km","Último km: 5:50."]]},
+{p:1,w:3,d:"8–14 junio",t:"~18 km",k:"Primera tirada larga con tramo a ritmo objetivo (5:40). Si los 2 últimos km salen bien y acabas controlada, el sub-2h es una certeza.",s:[["Lun 8","Continuo suave","4 km","6:30–6:45 /km","Sin pausa."],["Mar 9","Gym","","",""],["Mié 10","Intervalos","5 km total","5:05–5:15 en bloques","4× [600m rápido · 400m suave]."],["Jue 11","Gym","","",""],["Vie 12","Gym","","",""],["Sáb 13","Descanso","","","O tirada larga si no puedes el domingo."],["Dom 14","Tirada larga","8 km","5:55–6:10 /km","2 últimos km a 5:40."]]},
+{p:1,w:4,d:"15–21 junio",t:"~20 km",k:"9 km con los últimos 2 km a 5:40. Empieza a sentir el paso de carrera objetivo.",s:[["Lun 15","Continuo suave","5 km","6:30–6:45 /km",""],["Mar 16","Gym","","",""],["Mié 17","Intervalos","5 km total","5:00–5:10 en bloques","5× [600m rápido · 400m suave]."],["Jue 18","Gym","","",""],["Vie 19","Gym","","",""],["Sáb 20","Descanso","","","O tirada larga si no puedes el domingo."],["Dom 21","Tirada larga","9 km","5:55–6:05 primeros 7 + 5:40 últimos 2","Progresión de ritmo."]]},
+{p:2,w:5,d:"22–28 junio",t:"~22 km",k:"🎯 10 km: la mitad exacta de la media maratón. A 5:55–6:00 de media vas por delante del objetivo sub-2h.",s:[["Lun 22","Continuo suave","6 km","6:30–6:45 /km",""],["Mar 23","Gym","","",""],["Mié 24","Tempo","6 km","2km suave + 2km tempo (5:10) + 2km suave",""],["Jue 25","Gym","","",""],["Vie 26","Gym","","",""],["Sáb 27","Descanso","","","O tirada larga si no puedes el domingo."],["Dom 28","Tirada larga","10 km","5:55–6:05 /km","PRIMER GRAN HITO. Últimos 2 km: 5:40."]]},
+{p:2,w:6,d:"29 jun–5 julio",t:"~23 km",k:"⚠️ JULIO: sal antes de las 9h o después de las 20h obligatoriamente.",s:[["Lun 29","Continuo suave","6 km","6:30–6:45 /km","Antes de las 9h o después de las 20h."],["Mar 30","Gym","","",""],["Mié 1","Intervalos","7 km total","4:55–5:05 en bloques","5× [800m rápido · 400m suave]"],["Jue 2","Gym","","",""],["Vie 3","Gym","","",""],["Sáb 4","Descanso","","","O tirada larga si no puedes el domingo."],["Dom 5","Tirada larga","11 km","5:55 primeros 8 + 5:40 últimos 3","Sal antes de las 9h."]]},
+{p:2,w:7,d:"6–12 julio",t:"~26 km",k:"12 km: más del 55% de la media. A 5:50 de media, el sub-2h está muy bien encaminado.",s:[["Lun 6","Continuo suave","7 km","6:30–6:45 /km","Antes de las 9h o después de las 20h."],["Mar 7","Gym","","",""],["Mié 8","Fartlek","7 km","Base: 6:05 · Cambios: 4:55","6× [2 min rápido · 2 min suave]"],["Jue 9","Gym","","",""],["Vie 10","Gym","","",""],["Sáb 11","Descanso","","","O tirada larga si no puedes el domingo."],["Dom 12","Tirada larga","12 km","5:50–6:00 /km","Sal antes de las 9h. Últimos 3 km: 5:40."]]},
+{p:2,w:8,d:"13–19 julio",t:"~19 km",k:"Semana de descarga. Reduce también el gym. El cuerpo asimila el trabajo hecho.",s:[["Lun 13","Continuo suave","5 km","6:35 /km","Antes de las 9h o después de las 20h."],["Mar 14","Gym suave","","","Reduce peso y series."],["Mié 15","Rodaje suave","4 km","6:45 /km",""],["Jue 16","Gym suave","","",""],["Vie 17","Descanso","","",""],["Sáb 18","Descanso","","",""],["Dom 19","Tirada reducida","10 km","6:10 /km","Recuperación activa. Sal antes de las 9h."]]},
+{p:2,w:9,d:"20–26 julio",t:"~28 km",k:"La tirada larga incorpora tramos sólidos a ritmo objetivo. El sub-2h empieza a ser una certeza.",s:[["Lun 20","Continuo suave","7 km","6:30–6:45 /km","Antes de las 9h o después de las 20h."],["Mar 21","Gym","","",""],["Mié 22","Tempo","7 km","2km suave + 3km tempo (5:05) + 2km suave",""],["Jue 23","Gym","","",""],["Vie 24","Gym","","",""],["Sáb 25","Descanso","","","O tirada larga si no puedes el domingo."],["Dom 26","Tirada larga","14 km","5:50–6:00 primeros 10 + 5:40 últimos 4","Sal antes de las 9h."]]},
+{p:2,w:10,d:"27 jul–2 agosto",t:"~31 km",k:"🎯 15 km: el punto donde el sub-2h deja de ser ambición y se convierte en expectativa. ⚠️ AGOSTO: sal antes de las 8h.",s:[["Lun 27","Descanso","","","Post-tirada larga. Descanso de carrera obligatorio."],["Mar 28","Gym","","",""],["Mié 29","Intervalos","8 km total","4:45–4:55 en bloques","6× [1km rápido · 400m suave]"],["Jue 30","Gym","","",""],["Vie 31","Gym","","",""],["Sáb 1","Descanso","","","O tirada larga si no puedes el domingo."],["Dom 2","Tirada larga","15 km","5:45–5:55 /km","⚠️ SAL ANTES DE LAS 8H. Últimos 3 km: 5:35."]]},
+{p:3,w:11,d:"3–9 agosto",t:"~18 km",k:"Semana de descarga. Reduce también el gym. No la saltes aunque te sientas bien.",s:[["Lun 3","Continuo suave","6 km","6:30 /km","Antes de las 8h o después de las 20h."],["Mar 4","Gym suave","","","Semana de descarga."],["Mié 5","Rodaje suave","4 km","6:40 /km",""],["Jue 6","Gym suave","","",""],["Vie 7","Descanso","","",""],["Sáb 8","Descanso","","",""],["Dom 9","Tirada reducida","12 km","6:00 /km","Sal antes de las 8h."]]},
+{p:3,w:12,d:"10–16 agosto",t:"~34 km",k:"⚠️ AGOSTO: sal antes de las 8h obligatoriamente. 17 km a 5:45: si lo consigues, el sub-2h está confirmado.",s:[["Lun 10","Descanso","","",""],["Mar 11","Gym","","",""],["Mié 12","Intervalos","8 km total","4:40–4:50 en bloques","5× [1km rápido · 400m suave]"],["Jue 13","Gym","","",""],["Vie 14","Gym","","",""],["Sáb 15","Descanso","","","O tirada larga si no puedes el domingo."],["Dom 16","Tirada larga","17 km","5:45–5:55 /km","⚠️ SAL ANTES DE LAS 8H. Últimos 5 km: 5:35."]]},
+{p:3,w:13,d:"17–23 agosto",t:"~36 km",k:"🎯 18 km: pico máximo del plan. Los últimos kms a 5:35 confirman que el sub-2h está al alcance.",s:[["Lun 17","Descanso","","",""],["Mar 18","Gym","","",""],["Mié 19","Tempo","9 km","3km suave + 4km tempo (5:05) + 2km suave",""],["Jue 20","Gym","","",""],["Vie 21","Gym","","",""],["Sáb 22","Descanso","","","O tirada larga si no puedes el domingo."],["Dom 23","Tirada larga","18 km","5:45–5:50 /km","⚠️ SAL ANTES DE LAS 8H. Últimos 5 km: 5:35."]]},
+{p:3,w:14,d:"24–30 agosto",t:"~30 km",k:"Inicio del tapering. Las tiradas bajan en distancia pero no en intensidad.",s:[["Lun 24","Continuo suave","7 km","6:30–6:45 /km",""],["Mar 25","Gym","","",""],["Mié 26","Intervalos","7 km total","4:40–4:50 en bloques","5× [1km rápido · 400m suave]"],["Jue 27","Gym","","",""],["Vie 28","Gym","","",""],["Sáb 29","Descanso","","","O tirada larga si no puedes el domingo."],["Dom 30","Tirada larga","16 km","5:45–5:50 /km","Últimos 4 km: 5:35."]]},
+{p:3,w:15,d:"31 ago–6 sept",t:"~34 km",k:"🎯 19 km: máximo absoluto. Si los últimos 5 km salen a 5:35, el sub-2h está confirmado.",s:[["Lun 31","Continuo suave","7 km","6:30–6:45 /km",""],["Mar 1","Gym","","",""],["Mié 2","Tempo","8 km","2km suave + 4km tempo (5:00) + 2km suave",""],["Jue 3","Gym","","",""],["Vie 4","Gym","","",""],["Sáb 5","Descanso","","","O tirada larga si no puedes el domingo."],["Dom 6","Tirada larga","19 km","5:45 /km","Últimos 5 km: 5:35. La media son solo 2 km más."]]},
+{p:4,w:16,d:"7–13 septiembre",t:"~25 km",k:"Las piernas pedirán más. Resiste. La calidad del miércoles se mantiene aunque baje el volumen.",s:[["Lun 7","Continuo suave","6 km","6:30–6:45 /km",""],["Mar 8","Gym moderado","","","Empieza a reducir volumen de gym."],["Mié 9","Intervalos cortos","5 km","4:40–4:50 en bloques","4× [800m rápido · 400m suave]"],["Jue 10","Gym moderado","","",""],["Vie 11","Descanso","","",""],["Sáb 12","Descanso","","","O tirada si no puedes el domingo."],["Dom 13","Tirada reducida","14 km","5:45–5:55 /km","Últimos 3 km: 5:35."]]},
+{p:4,w:17,d:"14–20 septiembre",t:"~20 km",k:"Tu ritmo objetivo el 29N: 5:35–5:45 /km. Esta semana lo practicas en la tirada y el miércoles.",s:[["Lun 14","Continuo suave","5 km","6:30–6:45 /km",""],["Mar 15","Gym ligero","","","Pesos bajos. Movilidad."],["Mié 16","Ritmo de carrera","5 km","5:40 /km","Tu ritmo objetivo el día de la carrera."],["Jue 17","Gym ligero","","",""],["Vie 18","Descanso","","",""],["Sáb 19","Descanso","","","O tirada si no puedes el domingo."],["Dom 20","Tirada reducida","10 km","5:45–5:55 /km","Sin presión. Relajada."]]},
+{p:4,w:18,d:"21–27 septiembre",t:"~22 km",k:"Mantenimiento: las tiradas mantienen tramos a ritmo objetivo para que el cuerpo no lo olvide.",s:[["Lun 21","Continuo suave","6 km","6:30–6:45 /km",""],["Mar 22","Gym ligero","","",""],["Mié 23","Fartlek corto","5 km","Base: 6:00 · Cambios: 4:50","4× [90seg rápido · 2 min suave]"],["Jue 24","Gym ligero","","",""],["Vie 25","Descanso","","",""],["Sáb 26","Descanso","","","O tirada si no puedes el domingo."],["Dom 27","Tirada larga","11 km","5:45–5:55 /km","Mantiene el fondo y el ritmo objetivo."]]},
+{p:4,w:19,d:"28 sept–4 octubre",t:"~22 km",k:"El cuerpo está en forma. Conservar sin lesionarse y mantener el ritmo familiar.",s:[["Lun 28","Continuo suave","6 km","6:30–6:45 /km",""],["Mar 29","Gym","","",""],["Mié 30","Tempo corto","6 km","2km suave + 2km tempo (5:05) + 2km suave",""],["Jue 1","Gym","","",""],["Vie 2","Descanso","","",""],["Sáb 3","Descanso","","","O tirada si no puedes el domingo."],["Dom 4","Tirada larga","10 km","5:45–5:55 /km","Fácil. Ritmo familiar."]]},
+{p:4,w:20,d:"5–11 octubre",t:"~21 km",k:"Descarga de mantenimiento. Cuerpo y mente se recargan para el último tramo.",s:[["Lun 5","Continuo suave","5 km","6:30 /km",""],["Mar 6","Gym suave","","","Descarga de mantenimiento."],["Mié 7","Rodaje suave","4 km","6:40 /km",""],["Jue 8","Gym suave","","",""],["Vie 9","Descanso","","",""],["Sáb 10","Descanso","","",""],["Dom 11","Tirada reducida","12 km","5:55 /km",""]]},
+{p:4,w:21,d:"12–18 octubre",t:"~22 km",k:"Último mes: las tiradas a 5:45 deben sentirse controladas. El ritmo objetivo ya es familiar.",s:[["Lun 12","Continuo suave","6 km","6:30–6:45 /km",""],["Mar 13","Gym","","",""],["Mié 14","Intervalos","5 km total","4:40–4:50 en bloques","4× [800m rápido · 400m suave]"],["Jue 15","Gym","","",""],["Vie 16","Descanso","","",""],["Sáb 17","Descanso","","","O tirada si no puedes el domingo."],["Dom 18","Tirada larga","11 km","5:45–5:50 /km","Piensa en la estrategia: sal conservadora."]]},
+{p:4,w:22,d:"19–25 octubre",t:"~20 km",k:"Las piernas están a punto. El trabajo de 22 semanas está en el cuerpo.",s:[["Lun 19","Continuo suave","5 km","6:30–6:45 /km",""],["Mar 20","Gym","","",""],["Mié 21","Ritmo de carrera","5 km","5:40 /km","Practica tu ritmo objetivo. Debe sentirse cómodo ya."],["Jue 22","Gym","","",""],["Vie 23","Descanso","","",""],["Sáb 24","Descanso","","","O tirada si no puedes el domingo."],["Dom 25","Tirada larga","10 km","5:45 /km","Última tirada larga de peso. Disfruta."]]},
+{p:4,w:23,d:"26 oct–1 noviembre",t:"~17 km",k:"Tapering final: 4 semanas para la carrera. El volumen cae pero la calidad del miércoles se mantiene.",s:[["Lun 26","Continuo suave","5 km","6:30 /km",""],["Mar 27","Gym ligero","","","Reduce peso e intensidad."],["Mié 28","Fartlek corto","4 km","Base: 6:10 · Cambios: 4:50","3× [90seg rápido · 2 min suave]"],["Jue 29","Gym ligero","","",""],["Vie 30","Descanso","","",""],["Sáb 31","Descanso","","","O tirada si no puedes el domingo."],["Dom 1","Tirada reducida","8 km","5:45–5:55 /km","Fácil y relajada."]]},
+{p:4,w:24,d:"2–8 noviembre",t:"~13 km",k:"3 semanas para la carrera. El ritmo objetivo debe sentirse cada vez más natural.",s:[["Lun 2","Continuo suave","4 km","6:30 /km",""],["Mar 3","Gym muy ligero","","","Solo movilidad y activación."],["Mié 4","Strides","3 km + 4× strides","Suave + 4× 20seg a ritmo carrera","Activa sin agotar."],["Jue 5","Gym muy ligero","","",""],["Vie 6","Descanso","","",""],["Sáb 7","Descanso","","","O tirada si no puedes el domingo."],["Dom 8","Tirada reducida","6 km","5:45–5:55 /km","Última tirada antes de la semana previa."]]},
+{p:4,w:25,d:"9–15 noviembre",t:"~10 km",k:"2 semanas para la carrera. Sin gym. Las piernas se cargan de energía.",s:[["Lun 9","Rodaje muy suave","4 km","6:35 /km","Sin gym esta semana."],["Mar 10","Descanso","","","Sin gym."],["Mié 11","Strides","3 km + 4× strides","Suave + 4× 20seg a ritmo carrera",""],["Jue 12","Descanso","","",""],["Vie 13","Descanso","","",""],["Sáb 14","Descanso","","",""],["Dom 15","Rodaje muy suave","3 km","6:35 /km","Solo sentir las piernas."]]},
+{p:4,w:26,d:"16–22 noviembre",t:"~7 km",k:"1 semana para la carrera. Mínimo indispensable. Las piernas están llenas de energía acumulada.",s:[["Lun 16","Rodaje muy suave","3 km","6:35 /km","Sin gym esta semana."],["Mar 17","Descanso","","",""],["Mié 18","Strides","2 km + 4× strides","Suave + 4× 15seg a ritmo carrera","Muy corto. Solo activación."],["Jue 19","Descanso","","",""],["Vie 20","Descanso absoluto","","","Come bien. Hidratación. Prepara el dorsal."],["Sáb 21","Descanso absoluto","","","Recoge el dorsal. Duerme pronto."],["Dom 22","Descanso","","","Mañana empieza la última semana. Descansa."]]},
+{p:4,w:27,d:"23–29 noviembre",t:"21,1 km — LA CARRERA",race:true,k:"Estrategia: primeros 5 km a 5:50 /km (conservadora). Km 5–15 a 5:40. Últimos 6 km: todo lo que tengas. Objetivo: sub-2h (1h58'–2h02').",s:[["Lun 23","Descanso","","",""],["Mar 24","Descanso","","",""],["Mié 25","Descanso","","",""],["Jue 26","Descanso","","","Paseo suave si quieres. Nada de esfuerzo."],["Vie 27","Descanso absoluto","","","Come bien. Hidratación. Todo preparado."],["Sáb 28","Descanso absoluto","","","Dorsal y ropa listos. Duerme pronto."],["Dom 29","🏅 MEDIA MARATÓN","21,1 km","5:35–5:45 /km","Objetivo: sub-2h. Primeros 5 km a 5:50. Últimos 6: dalo todo."]]}
+];
+let ap=0,ow=null;
+function build(){
+  const c=document.getElementById('wcon');c.innerHTML='';
+  W.forEach(w=>{
+    if(ap!==0&&w.p!==ap)return;
+    const isR=!!w.race,pc=PC[w.p],bb=isR?'#F5D6E3':pc;
+    const lbl=isR?'SEMANA DE CARRERA':`Fase ${w.p} · Sem. ${w.w}`;
+    const card=document.createElement('div');
+    card.className='wk'+(isR?' race':'');
+    const sh=w.s.map(([day,type,dist,pace,note])=>{
+      const bg=type==='🏅 MEDIA MARATÓN'?'#000':(TB[type]||'#F7F7F7');
+      const tc=type==='🏅 MEDIA MARATÓN'?'#fff':'#000';
+      return `<div class="se"><div class="sd">${day}</div><div class="sb"><div class="sr"><span class="st" style="background:${bg};color:${tc}">${type}</span>${dist?`<span class="sdist">${dist}</span>`:''}</div>${pace?`<div class="sp">⏱ ${pace}</div>`:''}${note?`<div class="sn">${note}</div>`:''}</div></div>`;
+    }).join('');
+    card.innerHTML=`<button class="wh" onclick="tog(${w.w})"><div><div class="wb" style="background:${bb}">${lbl}</div><div class="wd">${w.d}</div><div class="wv">Running: ${w.t}</div></div><div class="wa" id="ar${w.w}">↓</div></button><div class="ss" id="ss${w.w}">${sh}</div><div class="wkey" id="wk${w.w}">💡 ${w.k}</div>`;
+    c.appendChild(card);
+  });
+}
+function tog(n){
+  const ss=document.getElementById('ss'+n),wk=document.getElementById('wk'+n),ar=document.getElementById('ar'+n);
+  const isO=ss.classList.contains('op');
+  if(ow!==null&&ow!==n){const ps=document.getElementById('ss'+ow),pw=document.getElementById('wk'+ow),pa=document.getElementById('ar'+ow);if(ps){ps.classList.remove('op');pw.style.display='none';pa.classList.remove('op');}}
+  if(isO){ss.classList.remove('op');wk.style.display='none';ar.classList.remove('op');ow=null;}
+  else{ss.classList.add('op');wk.style.display='block';ar.classList.add('op');ow=n;setTimeout(()=>ss.closest('.wk').scrollIntoView({behavior:'smooth',block:'nearest'}),50);}
+}
+function fp(ph,btn){
+  ap=ph;ow=null;
+  document.querySelectorAll('.fb').forEach(b=>{b.classList.remove('al');b.style.fontWeight='400';b.style.background='transparent';});
+  if(ph===0)btn.classList.add('al');
+  else{btn.style.fontWeight='600';btn.style.background=PC[ph];}
+  document.querySelectorAll('.pi').forEach(el=>el.classList.remove('on'));
+  if(ph>0)document.getElementById('pi'+ph).classList.add('on');
+  build();
+}
+function switchTab(n,btn){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('view-'+n).classList.add('on');
+  btn.classList.add('on');
+}
+build();
+</script>
+</body>
+</html>
